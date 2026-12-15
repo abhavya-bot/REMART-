@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Re-Mart</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#C85A0A;--pd:#9e4608;--ac:#F7C94B;--dk:#1A1A1A;--md:#4A4A4A;--lt:#F6F1EB;--bd:#E2D9CF;--ok:#27ae60;--er:#e74c3c;--r:12px;--sh:0 4px 24px rgba(0,0,0,.08);--sh2:0 12px 40px rgba(0,0,0,.15);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--lt);color:var(--dk);min-height:100vh;display:flex;flex-direction:column;}
+ul{list-style:none;}h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2;}
+.page{display:none;animation:fu .3s ease both;}.page.active{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem;}.pw{padding:2.5rem 0 4rem;flex:1;}
+.nav{background:var(--dk);position:sticky;top:0;z-index:999;box-shadow:0 2px 16px rgba(0,0,0,.3);}
+.ni{display:flex;align-items:center;height:64px;gap:1rem;}
+.brand{font-family:'Playfair Display',serif;font-size:1.6rem;color:#fff;cursor:pointer;flex-shrink:0;}
+.brand b{color:var(--ac);}
+.ns{flex:1;max-width:340px;display:flex;gap:.4rem;}
+.ns input{flex:1;padding:.42rem .8rem;border:none;border-radius:7px;background:#2a2a2a;color:#fff;font-family:inherit;font-size:.88rem;outline:none;}
+.ns input::placeholder{color:#555;}.ns input:focus{background:#333;}
+.ns button{background:var(--p);color:#fff;border:none;border-radius:7px;padding:.42rem .8rem;cursor:pointer;}
+.nl{display:flex;align-items:center;gap:.15rem;margin-left:auto;flex-wrap:wrap;}
+.nl button{background:none;border:none;color:#aaa;font-family:inherit;font-size:.86rem;font-weight:500;padding:.38rem .75rem;border-radius:7px;cursor:pointer;transition:all .2s;}
+.nl button:hover{background:rgba(255,255,255,.1);color:#fff;}
+.bnav{background:var(--p)!important;color:#fff!important;}.bnav:hover{background:var(--pd)!important;}
+.mbw{position:relative;display:inline-flex;}
+.mbw .dot{position:absolute;top:-3px;right:-3px;background:var(--ac);color:#111;font-size:.6rem;font-weight:700;min-width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center;}
+.hero{background:linear-gradient(135deg,#1a1a1a 45%,#2d1508);padding:4.5rem 0 3.5rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(200,90,10,.15) 0%,transparent 60%);}
+.hc{position:relative;z-index:1;text-align:center;}
+.hc h1{color:#fff;font-size:clamp(1.9rem,5vw,3rem);margin-bottom:.9rem;}
+.hc h1 em{color:var(--ac);font-style:normal;}
+.hc p{color:#aaa;font-size:1.05rem;max-width:500px;margin:0 auto 1.8rem;}
+.hcta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+.hst{display:flex;gap:2.5rem;justify-content:center;margin-top:2.5rem;flex-wrap:wrap;}
+.hs .n{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--ac);}
+.hs .l{font-size:.82rem;color:#888;}
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.58rem 1.2rem;border-radius:var(--r);font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border:2px solid transparent;transition:all .2s;}
+.bp{background:var(--p);color:#fff;}.bp:hover{background:var(--pd);}
+.bo{background:transparent;color:var(--p);border-color:var(--p);}.bo:hover{background:var(--p);color:#fff;}
+.bg2{background:transparent;border-color:rgba(255,255,255,.35);color:#fff;}.bg2:hover{background:rgba(255,255,255,.1);}
+.ba{background:var(--ac);color:var(--dk);}.ba:hover{background:#e5b73a;}
+.bd2{background:var(--er);color:#fff;border-color:var(--er);}
+.bsm{padding:.3rem .72rem;font-size:.8rem;border-radius:7px;}.bbl{width:100%;justify-content:center;}
+.bdg{display:inline-block;padding:.15rem .55rem;border-radius:99px;font-size:.71rem;font-weight:700;}
+.bn{background:#d5f5e3;color:#1e8449;}.bu{background:#fef9e7;color:#b7770d;}
+.br{background:#d6eaf8;color:#1a5276;}.bl{background:#e8daef;color:#6c3483;}
+.bac{background:#d5f5e3;color:#1e8449;}.bsl{background:#fde8e8;color:#c0392b;}
+.cats{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.75rem 0;justify-content:center;}
+.cp{background:#fff;border:1.5px solid var(--bd);border-radius:99px;padding:.38rem .95rem;font-size:.84rem;font-weight:500;color:var(--md);cursor:pointer;transition:all .2s;}
+.cp:hover,.cp.on{background:var(--p);border-color:var(--p);color:#fff;}
+.fb{background:#fff;border-radius:var(--r);padding:1.1rem 1.4rem;box-shadow:var(--sh);margin-bottom:1.6rem;display:flex;flex-wrap:wrap;gap:.9rem;align-items:flex-end;}
+.fb .fg{flex:1;min-width:120px;}
+.fb label{display:block;font-size:.75rem;font-weight:600;color:#999;margin-bottom:.28rem;text-transform:uppercase;letter-spacing:.4px;}
+.fb select,.fb input{width:100%;padding:.46rem .75rem;border:1.5px solid var(--bd);border-radius:7px;font-family:inherit;font-size:.86rem;color:var(--dk);background:#fff;outline:none;transition:border-color .2s;}
+.fb select:focus,.fb input:focus{border-color:var(--p);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:1.3rem;}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .2s;}
+.card:hover{box-shadow:var(--sh2);transform:translateY(-3px);}
+.ci{height:180px;background:#f0ece8;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative;}
+.ci .cnd{position:absolute;top:.5rem;left:.5rem;}
+.cb{padding:1rem;}
+.ct{font-size:.92rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.18rem;}
+.cpr{font-size:1.1rem;font-weight:700;color:var(--p);font-family:'Playfair Display',serif;}
+.cm{font-size:.76rem;color:#999;margin-top:.28rem;display:flex;gap:.45rem;flex-wrap:wrap;}
+.cac{display:flex;gap:.4rem;margin-top:.75rem;}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:start;background:#fff;border-radius:var(--r);padding:2.2rem;box-shadow:var(--sh);}
+.di{border-radius:var(--r);height:360px;background:#f0ece8;display:flex;align-items:center;justify-content:center;font-size:5.5rem;}
+.dtag{display:inline-block;background:var(--lt);border:1px solid var(--bd);padding:.18rem .65rem;border-radius:4px;font-size:.76rem;font-weight:600;color:var(--p);margin-bottom:.65rem;}
+.dpr{font-size:2rem;font-weight:700;color:var(--p);font-family:'Playfair Display',serif;margin:.4rem 0 1.2rem;}
+.ml li{display:flex;gap:.7rem;padding:.4rem 0;border-bottom:1px solid var(--bd);font-size:.88rem;}
+.ml li strong{min-width:95px;}.ml li span{color:var(--md);}
+.desc{background:var(--lt);border-radius:7px;padding:.9rem 1.1rem;font-size:.9rem;color:var(--md);margin:.9rem 0;line-height:1.7;}
+.selb{display:flex;align-items:center;gap:.7rem;padding:.9rem;background:var(--lt);border-radius:8px;margin-top:.9rem;}
+.sav{width:42px;height:42px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;}
+/* ── MESSAGING ── */
+.mqbox{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:1.6rem;margin-top:2rem;}
+.mqbox h3{margin-bottom:.3rem;}
+.mqbox .sub{font-size:.83rem;color:#999;margin-bottom:1.1rem;}
+.mta{width:100%;padding:.7rem 1rem;border:1.5px solid var(--bd);border-radius:8px;font-family:inherit;font-size:.9rem;outline:none;resize:vertical;min-height:95px;transition:border-color .2s;}
+.mta:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(200,90,10,.1);}
+.tlist{display:flex;flex-direction:column;gap:.65rem;}
+.tcard{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:1rem 1.2rem;cursor:pointer;transition:box-shadow .2s,transform .2s;border-left:4px solid transparent;}
+.tcard:hover{box-shadow:var(--sh2);transform:translateX(2px);}
+.tcard.unread{border-left-color:var(--p);background:#fffaf7;}
+.tt{display:flex;justify-content:space-between;align-items:flex-start;gap:.4rem;}
+.tn{font-weight:600;font-size:.9rem;}
+.tpr{font-size:.78rem;color:var(--p);font-weight:600;margin:.12rem 0;}
+.tpv{font-size:.8rem;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px;}
+.ttm{font-size:.73rem;color:#bbb;flex-shrink:0;}
+.udot{width:8px;height:8px;border-radius:50%;background:var(--p);flex-shrink:0;margin-top:3px;}
+.cvhead{display:flex;align-items:center;gap:.7rem;padding:.9rem 1.2rem;background:#fff;border-radius:var(--r) var(--r) 0 0;border-bottom:1px solid var(--bd);box-shadow:var(--sh);}
+.cvback{background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--p);padding:.2rem .4rem;font-weight:700;}
+.cvbody{background:#fff;border:1px solid var(--bd);border-top:none;padding:1.1rem;min-height:260px;max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:.75rem;}
+.bw{display:flex;flex-direction:column;}.bw.me{align-items:flex-end;}.bw.them{align-items:flex-start;}
+.bbl2{max-width:72%;padding:.6rem .95rem;border-radius:13px;font-size:.88rem;line-height:1.45;}
+.bbl2.me{background:var(--p);color:#fff;border-bottom-right-radius:3px;}
+.bbl2.them{background:#f0ece8;color:var(--dk);border-bottom-left-radius:3px;}
+.bmeta{font-size:.7rem;color:#bbb;margin-top:.18rem;}
+.pbar{background:var(--lt);border:1px solid var(--bd);border-radius:7px;padding:.6rem .95rem;margin-bottom:.9rem;display:flex;align-items:center;gap:.65rem;font-size:.83rem;}
+.pbar .pi{font-size:1.4rem;}
+.cvreply{display:flex;gap:.55rem;padding:.85rem 1.1rem;background:#fff;border:1px solid var(--bd);border-radius:0 0 var(--r) var(--r);}
+.cvreply textarea{flex:1;padding:.5rem .85rem;border:1.5px solid var(--bd);border-radius:7px;font-family:inherit;font-size:.86rem;outline:none;resize:none;height:40px;transition:border-color .2s;}
+.cvreply textarea:focus{border-color:var(--p);}
+/* ── FORMS ── */
+.fw{background:#fff;max-width:500px;margin:1.8rem auto;padding:2.3rem;border-radius:var(--r);box-shadow:var(--sh);}
+.flogo{text-align:center;font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--p);margin-bottom:.2rem;}
+.fsub{text-align:center;color:#aaa;font-size:.86rem;margin-bottom:1.6rem;}
+.fg{margin-bottom:.9rem;}
+.fg label{display:block;font-weight:600;font-size:.82rem;color:var(--md);margin-bottom:.3rem;}
+.fg input,.fg select,.fg textarea{width:100%;padding:.58rem .95rem;border:1.5px solid var(--bd);border-radius:7px;font-family:inherit;font-size:.9rem;color:var(--dk);outline:none;transition:border-color .2s,box-shadow .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(200,90,10,.1);}
+.fg textarea{resize:vertical;min-height:95px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.fh{font-size:.76rem;color:#bbb;margin-top:.22rem;}
+.fl{text-align:center;margin-top:1.1rem;font-size:.86rem;color:#999;}
+.fl a{color:var(--p);font-weight:600;cursor:pointer;}
+.fdiv{display:flex;align-items:center;gap:.7rem;margin:1.1rem 0;color:#ccc;font-size:.78rem;}
+.fdiv::before,.fdiv::after{content:'';flex:1;height:1px;background:var(--bd);}
+.flash{padding:.8rem 1rem;border-radius:7px;margin-bottom:1.1rem;font-size:.88rem;font-weight:500;display:flex;align-items:center;gap:.55rem;}
+.fs{background:#d5f5e3;color:#1e8449;border-left:4px solid var(--ok);}
+.fe{background:#fde8e8;color:#c0392b;border-left:4px solid var(--er);}
+.fi{background:#d6eaf8;color:#1a5276;border-left:4px solid #2e86c1;}
+.citem{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:1rem 1.2rem;display:flex;align-items:center;gap:1.1rem;margin-bottom:.8rem;}
+.cico{font-size:2.2rem;width:56px;height:56px;background:#f0ece8;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cinf{flex:1;}.ctit{font-weight:600;font-size:.92rem;margin-bottom:.18rem;}.csub{font-size:.77rem;color:#aaa;}
+.csum{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:1.4rem;}
+.pr{display:flex;justify-content:space-between;padding:.38rem 0;font-size:.9rem;color:var(--md);}
+.pr.tot{font-weight:700;font-size:1.05rem;color:var(--dk);border-top:1.5px solid var(--bd);margin-top:.45rem;padding-top:.7rem;}
+.pr.tot span:last-child{color:var(--p);}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1.1rem;margin-bottom:1.8rem;}
+.stat{background:#fff;border-radius:var(--r);padding:1.3rem;box-shadow:var(--sh);text-align:center;cursor:pointer;transition:box-shadow .2s,transform .2s;}
+.stat:hover{box-shadow:var(--sh2);transform:translateY(-2px);}
+.stat .v{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--p);}
+.stat .l{font-size:.8rem;color:#aaa;margin-top:.15rem;}
+.dtabs{display:flex;gap:.45rem;margin-bottom:1.8rem;flex-wrap:wrap;}
+.dt{background:#fff;border:1.5px solid var(--bd);border-radius:99px;padding:.36rem 1rem;font-size:.84rem;font-weight:500;color:var(--md);cursor:pointer;transition:all .2s;}
+.dt:hover,.dt.on{background:var(--p);border-color:var(--p);color:#fff;}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;}
+.sh h3{font-size:1.1rem;}
+.tw{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:1.8rem;}
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+thead th{background:var(--dk);color:#fff;padding:.65rem .95rem;text-align:left;font-weight:600;font-size:.8rem;}
+tbody tr{border-bottom:1px solid var(--bd);transition:background .2s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#faf7f4;}
+tbody td{padding:.6rem .95rem;color:var(--md);}
+.aw{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 64px);}
+.sb{background:var(--dk);padding:1.3rem 0;}
+.sbr{padding:0 1.4rem 1.4rem;font-family:'Playfair Display',serif;font-size:1.15rem;color:#fff;}
+.sbr b{color:var(--ac);}
+.sb button{display:flex;align-items:center;gap:.55rem;width:100%;padding:.65rem 1.4rem;background:none;border:none;color:#888;font-family:inherit;font-size:.86rem;cursor:pointer;text-align:left;transition:all .2s;}
+.sb button:hover,.sb button.on{background:rgba(255,255,255,.07);color:#fff;}
+.ac{padding:1.8rem;background:var(--lt);}
+.cog{display:grid;grid-template-columns:1fr 360px;gap:1.8rem;align-items:start;}
+.osum{background:#fff;border-radius:var(--r);padding:1.6rem;box-shadow:var(--sh);}
+.oi{display:flex;gap:.9rem;padding:.9rem 0;border-bottom:1px solid var(--bd);}
+.oth{width:68px;height:68px;border-radius:7px;background:#f0ece8;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.7rem;}
+footer{background:var(--dk);color:#777;padding:2.3rem 0 1.3rem;margin-top:auto;}
+.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1.8rem;margin-bottom:1.8rem;}
+footer h4{color:#fff;margin-bottom:.65rem;font-size:.88rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+footer .fl2{background:none;border:none;color:#666;font-family:inherit;font-size:.82rem;display:block;margin-bottom:.3rem;cursor:pointer;text-align:left;transition:color .2s;padding:0;}
+footer .fl2:hover{color:var(--ac);}
+.fb2{border-top:1px solid #222;padding-top:1.1rem;text-align:center;font-size:.78rem;}
+@media(max-width:768px){.dg,.cog,.aw{grid-template-columns:1fr;}.sb{display:none;}.fr{grid-template-columns:1fr;}.ns{display:none;}}
+.mt2{margin-top:1rem;}.mt3{margin-top:1.5rem;}.mb3{margin-bottom:1.5rem;}.tc{text-align:center;}
+.tag{background:var(--lt);border:1px solid var(--bd);padding:.15rem .55rem;border-radius:4px;font-size:.76rem;font-weight:600;color:var(--p);}
+.dvd{border:none;border-top:1px solid var(--bd);margin:1.1rem 0;}
+.emp{text-align:center;padding:2.8rem 1rem;}.emp .ei{font-size:3.2rem;margin-bottom:.9rem;}.emp p{color:#aaa;font-size:.88rem;margin-top:.4rem;}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap ni">
+  <div class="brand" onclick="go('home')">Re<b>-Mart</b></div>
+  <div class="ns">
+    <input id="nsq" placeholder="Search products…" oninput="lsrch(this.value)" onkeydown="if(event.key==='Enter')go('browse')">
+    <button onclick="go('browse')">🔍</button>
+  </div>
+  <div class="nl">
+    <button onclick="go('home')">Home</button>
+    <button onclick="go('browse')">Browse</button>
+    <span id="ng" style="display:flex;gap:.15rem;">
+      <button onclick="go('login')">Login</button>
+      <button onclick="go('register')" class="bnav">Register</button>
+    </span>
+    <span id="nu" style="display:none;gap:.15rem;">
+      <button onclick="go('dashboard')">Dashboard</button>
+      <span class="mbw">
+        <button onclick="goDT('messages')">💬 Messages</button>
+        <span class="dot" id="mbdot">0</span>
+      </span>
+      <button onclick="go('cart')">🛒 Cart<span id="cbd" style="display:none;background:var(--ac);color:#111;border-radius:99px;padding:0 5px;font-size:.72rem;font-weight:700;margin-left:2px;"></span></button>
+      <button onclick="go('create')" class="bnav">+ Sell</button>
+      <button onclick="logout()">Logout</button>
+    </span>
+    <span id="na" style="display:none;gap:.15rem;">
+      <button onclick="go('admin')" class="bnav">⚙ Admin</button>
+      <button onclick="logout()">Logout</button>
+    </span>
+  </div>
+</div></nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero"><div class="wrap hc">
+    <h1>Buy & Sell <em>Second-Hand</em><br>Products Easily</h1>
+    <p>Re-Mart connects buyers and sellers across Pakistan for affordable, sustainable shopping.</p>
+    <div class="hcta">
+      <button class="btn ba" onclick="go('browse')">Browse Listings</button>
+      <button class="btn bg2" onclick="go('register')">Start Selling Free</button>
+    </div>
+    <div class="hst">
+      <div class="hs"><div class="n">2,400+</div><div class="l">Active Listings</div></div>
+      <div class="hs"><div class="n">12K+</div><div class="l">Registered Users</div></div>
+      <div class="hs"><div class="n">8</div><div class="l">Categories</div></div>
+      <div class="hs"><div class="n">₹0</div><div class="l">Listing Fee</div></div>
+    </div>
+  </div></section>
+  <div class="pw"><div class="wrap">
+    <div class="tc mb3"><h2 style="font-size:1.55rem;">Shop by <span style="color:var(--p);">Category</span></h2></div>
+    <div class="cats">
+      <div class="cp on" onclick="fcat('')">All Items</div>
+      <div class="cp" onclick="fcat('Electronics')">📱 Electronics</div>
+      <div class="cp" onclick="fcat('Clothes')">👗 Clothes</div>
+      <div class="cp" onclick="fcat('Books')">📚 Books</div>
+      <div class="cp" onclick="fcat('Furniture')">🛋️ Furniture</div>
+      <div class="cp" onclick="fcat('Accessories')">👜 Accessories</div>
+      <div class="cp" onclick="fcat('Sports')">⚽ Sports</div>
+      <div class="cp" onclick="fcat('Toys')">🧸 Toys</div>
+    </div>
+    <h3 style="margin-bottom:1.1rem;font-size:1.25rem;">Recent Listings</h3>
+    <div class="grid" id="hgrid"></div>
+    <div class="tc mt3"><button class="btn bo" onclick="go('browse')">View All Listings →</button></div>
+  </div></div>
+</div>
+
+<!-- BROWSE -->
+<div class="page" id="page-browse"><div class="pw"><div class="wrap">
+  <h2 style="margin-bottom:1.4rem;">Browse Listings</h2>
+  <div class="fb">
+    <div class="fg"><label>Keyword</label><input id="fkw" placeholder="Search…" oninput="filt()"></div>
+    <div class="fg"><label>Category</label>
+      <select id="fct" onchange="filt()"><option value="">All</option>
+        <option>Electronics</option><option>Clothes</option><option>Books</option>
+        <option>Furniture</option><option>Accessories</option><option>Sports</option><option>Toys</option>
+      </select></div>
+    <div class="fg"><label>Condition</label>
+      <select id="fcn" onchange="filt()"><option value="">Any</option>
+        <option>New</option><option>Like New</option><option>Used</option><option>Refurbished</option>
+      </select></div>
+    <div class="fg"><label>Min Price</label><input type="number" id="fmn" placeholder="0" oninput="filt()"></div>
+    <div class="fg"><label>Max Price</label><input type="number" id="fmx" placeholder="Any" oninput="filt()"></div>
+    <div class="fg"><label>City</label><input id="fcy" placeholder="e.g. Lahore" oninput="filt()"></div>
+    <div class="fg"><label>Sort</label>
+      <select id="fst" onchange="filt()"><option value="date">Newest</option>
+        <option value="pa">Price ↑</option><option value="pd">Price ↓</option>
+      </select></div>
+    <div class="fg" style="align-self:flex-end;"><button class="btn bo bsm" onclick="clearF()">Clear</button></div>
+  </div>
+  <p id="rcount" style="color:#aaa;font-size:.83rem;margin-bottom:.9rem;"></p>
+  <div class="grid" id="bgrid"></div>
+  <div id="bemp" class="emp" style="display:none;"><div class="ei">🔍</div><h3>No listings found</h3><p>Try adjusting your filters</p></div>
+</div></div></div>
+
+<!-- PRODUCT DETAIL -->
+<div class="page" id="page-product"><div class="pw"><div class="wrap">
+  <button class="btn bo bsm" onclick="go('browse')" style="margin-bottom:1.4rem;">← Back</button>
+  <div class="dg" id="pdc"></div>
+  <div id="inqsec" style="max-width:620px;margin-top:2rem;display:none;">
+    <div class="mqbox">
+      <h3>✉️ Send Inquiry to Seller</h3>
+      <p class="sub">Write your question. The seller will see it in their <strong>Dashboard → Messages</strong> tab and can reply.</p>
+      <div id="inqfl"></div>
+      <div id="prevmsgs" style="display:none;margin-bottom:1rem;">
+        <p style="font-size:.82rem;font-weight:600;color:var(--md);margin-bottom:.6rem;">Your conversation about this item:</p>
+        <div id="prevlist" style="display:flex;flex-direction:column;gap:.55rem;max-height:250px;overflow-y:auto;"></div>
+        <div class="dvd"></div>
+      </div>
+      <textarea class="mta" id="inqtxt" placeholder="e.g. Is this still available? What is your lowest price?"></textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:.65rem;">
+        <button class="btn bp" onclick="sendInq()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</div></div></div>
+
+<!-- REGISTER -->
+<div class="page" id="page-register"><div class="pw"><div class="wrap">
+  <div class="fw">
+    <div class="flogo">Re<span style="color:var(--dk);">-Mart</span></div>
+    <div class="fsub">Create your free account</div>
+    <div id="rfl"></div>
+    <div class="fr">
+      <div class="fg"><label>First Name *</label><input id="rfn" placeholder="Ahmed"></div>
+      <div class="fg"><label>Last Name *</label><input id="rln" placeholder="Khan"></div>
+    </div>
+    <div class="fg"><label>Email *</label><input id="rem" type="email" placeholder="ahmed@email.com"></div>
+    <div class="fg"><label>Mobile *</label><input id="rmob" placeholder="+92 300 1234567"></div>
+    <div class="fg"><label>Password *</label><input id="rpw" type="password" placeholder="Min 8 chars, 1 uppercase, 1 number">
+      <div class="fh">Min 8 chars · 1 uppercase · 1 number</div></div>
+    <div class="fg"><label>Confirm Password *</label><input id="rcpw" type="password" placeholder="Repeat password"></div>
+    <button class="btn bp bbl mt2" onclick="doReg()">Create Account →</button>
+    <div class="fl">Already have an account? <a onclick="go('login')">Log in</a></div>
+  </div>
+</div></div></div>
+
+<!-- LOGIN -->
+<div class="page" id="page-login"><div class="pw"><div class="wrap">
+  <div class="fw">
+    <div class="flogo">Re<span style="color:var(--dk);">-Mart</span></div>
+    <div class="fsub">Welcome back</div>
+    <div id="lfl"></div>
+    <div class="fg"><label>Email</label><input id="lem" type="email" placeholder="your@email.com"></div>
+    <div class="fg"><label>Password</label><input id="lpw" type="password" placeholder="••••••••"></div>
+    <button class="btn bp bbl mt2" onclick="doLogin()">Log In →</button>
+    <div class="fdiv">— or use a demo account —</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;">
+      <button class="btn bo bsm" onclick="ql('buyer')">👤 Buyer Demo</button>
+      <button class="btn bo bsm" onclick="ql('seller')">🏪 Seller Demo</button>
+    </div>
+    <button class="btn bo bsm bbl" style="margin-top:.5rem;" onclick="ql('admin')">⚙️ Admin Demo</button>
+    <div class="fl">No account? <a onclick="go('register')">Register free</a></div>
+  </div>
+</div></div></div>
+
+<!-- CREATE LISTING -->
+<div class="page" id="page-create"><div class="pw"><div class="wrap">
+  <div class="fw" style="max-width:580px;">
+    <h2>📦 New Listing</h2>
+    <div id="cfl" style="margin-top:.75rem;"></div>
+    <div class="fg" style="margin-top:.75rem;"><label>Title *</label><input id="cti" placeholder="e.g. Samsung Galaxy S21 — Like New"></div>
+    <div class="fg"><label>Description *</label><textarea id="cde" placeholder="Describe condition, features, reason for selling…"></textarea></div>
+    <div class="fr">
+      <div class="fg"><label>Category *</label>
+        <select id="cca"><option value="">Select…</option>
+          <option>Electronics</option><option>Clothes</option><option>Books</option>
+          <option>Furniture</option><option>Accessories</option><option>Sports</option><option>Toys</option>
+        </select></div>
+      <div class="fg"><label>Condition *</label>
+        <select id="cco"><option value="">Select…</option>
+          <option>New</option><option>Like New</option><option>Used</option><option>Refurbished</option>
+        </select></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Price (₹) *</label><input id="cpr2" type="number" min="1" placeholder="15000"></div>
+      <div class="fg"><label>City *</label><input id="ccy" placeholder="Lahore"></div>
+    </div>
+    <div class="fg"><label>Image</label>
+      <input type="file" id="cim" accept="image/*" onchange="prevImg(this)" style="padding:.35rem;">
+      <img id="imp" style="display:none;max-height:170px;margin-top:.45rem;border-radius:8px;"></div>
+    <button class="btn bp bbl mt2" onclick="doCreate()">🚀 Publish Listing</button>
+  </div>
+</div></div></div>
+
+<!-- CART -->
+<div class="page" id="page-cart"><div class="pw"><div class="wrap">
+  <h2 style="margin-bottom:1.4rem;">🛒 My Cart</h2>
+  <div id="cartemp" class="emp" style="display:none;">
+    <div class="ei">🛒</div><h3>Your cart is empty</h3><p>Browse listings and add items.</p>
+    <button class="btn bp mt2" onclick="go('browse')">Browse Listings</button>
+  </div>
+  <div id="cartcnt" style="display:none;">
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:1.8rem;align-items:start;">
+      <div id="citems"></div>
+      <div class="csum">
+        <h3 style="margin-bottom:1.1rem;">Summary</h3>
+        <div class="pr"><span>Items (<span id="cci">0</span>)</span><span id="csub">₹0</span></div>
+        <div class="pr"><span>Service Fee (5%)</span><span id="cfee">₹0</span></div>
+        <div class="pr tot"><span>Total</span><span id="ctot">₹0</span></div>
+        <button class="btn bp bbl mt2" onclick="coFromCart()">Proceed to Checkout →</button>
+        <button class="btn bo bsm bbl mt2" onclick="go('browse')">+ Add More Items</button>
+      </div>
+    </div>
+  </div>
+</div></div></div>
+
+<!-- DASHBOARD -->
+<div class="page" id="page-dashboard"><div class="pw"><div class="wrap">
+  <h2 style="margin-bottom:1.1rem;">Welcome, <span id="dname" style="color:var(--p);"></span>! 👋</h2>
+  <div class="stats">
+    <div class="stat" onclick="goDT('listings')"><div class="v" id="dli">0</div><div class="l">My Listings</div></div>
+    <div class="stat" onclick="goDT('purchases')"><div class="v" id="dpu">0</div><div class="l">Purchases</div></div>
+    <div class="stat" onclick="goDT('messages')"><div class="v" id="dme">0</div><div class="l">Messages</div></div>
+    <div class="stat" onclick="goDT('listings')"><div class="v" id="dso">0</div><div class="l">Items Sold</div></div>
+  </div>
+  <div class="dtabs">
+    <div class="dt on" onclick="goDT('listings')">📦 My Listings</div>
+    <div class="dt" onclick="goDT('purchases')">🛒 Purchases</div>
+    <div class="dt" onclick="goDT('messages')">💬 Messages <span id="dmb" style="display:none;background:var(--p);color:#fff;border-radius:99px;padding:0 5px;font-size:.7rem;font-weight:700;"></span></div>
+    <div class="dt" onclick="goDT('profile')">👤 Profile</div>
+  </div>
+  <!-- Listings Tab -->
+  <div id="dtl">
+    <div class="sh"><h3>📦 My Listings</h3><button class="btn bp bsm" onclick="go('create')">+ New</button></div>
+    <div class="tw"><table>
+      <thead><tr><th>Title</th><th>Category</th><th>Price</th><th>Condition</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="dlb"></tbody>
+    </table></div>
+  </div>
+  <!-- Purchases Tab -->
+  <div id="dtp" style="display:none;">
+    <div class="sh"><h3>🛒 Purchases</h3></div>
+    <div class="tw"><table>
+      <thead><tr><th>Product</th><th>Price</th><th>Fee(5%)</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody id="dpb"></tbody>
+    </table></div>
+  </div>
+  <!-- ════ MESSAGES TAB ════ -->
+  <div id="dtm" style="display:none;">
+    <div class="sh"><h3>💬 Messages <span id="dmb" style="display:none;background:var(--p);color:#fff;border-radius:99px;padding:0 6px;font-size:.7rem;font-weight:700;"></span></h3></div>
+    <!-- Received / Sent toggle -->
+    <div style="display:flex;gap:.5rem;margin-bottom:1rem;">
+      <button class="btn bp bsm" id="tab-recv" onclick="S.msgtab='received';rinbox()">📥 Received</button>
+      <button class="btn bo bsm" id="tab-sent" onclick="S.msgtab='sent';rinbox()">📤 Sent</button>
+    </div>
+    <!-- Thread list view -->
+    <div id="thrlist">
+      <div id="thrc"></div>
+      <div id="thremp" class="emp" style="display:none;">
+        <div class="ei">💬</div><h3>No messages yet</h3>
+        <p id="thremptxt">Messages will appear here.</p>
+      </div>
+    </div>
+    <!-- Conversation view -->
+    <div id="cvview" style="display:none;">
+      <div class="cvhead">
+        <button class="cvback" onclick="backToList()">←</button>
+        <div class="sav" id="cvav">?</div>
+        <div>
+          <div style="font-weight:600;font-size:.9rem;" id="cvnm">User</div>
+          <div style="font-size:.73rem;color:#aaa;" id="cvpr">Re: Product</div>
+        </div>
+      </div>
+      <div class="cvbody" id="cvmsg"></div>
+      <div class="cvreply">
+        <textarea id="cvrt" placeholder="Type your reply here… (Enter to send)"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendReply();}"></textarea>
+        <button class="btn bp bsm" onclick="sendReply()">Send</button>
+      </div>
+    </div>
+  </div>
+  <!-- Profile Tab -->
+  <div id="dtpf" style="display:none;">
+    <div class="sh"><h3>👤 Edit Profile</h3></div>
+    <div style="background:#fff;border-radius:var(--r);padding:1.8rem;box-shadow:var(--sh);max-width:540px;">
+      <div class="fr">
+        <div class="fg"><label>Mobile</label><input id="pmob" placeholder="+91…"></div>
+        <div class="fg"><label>City</label><input id="pcit" placeholder="Your city"></div>
+      </div>
+      <div class="fg"><label>Address</label><textarea id="padr" rows="2" placeholder="Your address"></textarea></div>
+      <button class="btn bp bsm" onclick="flash('Profile updated!','s','pfl')">Save Changes</button>
+      <div id="pfl" style="margin-top:.7rem;"></div>
+    </div>
+  </div>
+</div></div></div>
+
+<!-- CHECKOUT -->
+<div class="page" id="page-checkout"><div class="pw"><div class="wrap">
+  <h2 style="margin-bottom:1.4rem;">💳 Checkout</h2>
+  <div class="cog">
+    <div style="background:#fff;border-radius:var(--r);padding:1.8rem;box-shadow:var(--sh);">
+      <h3 style="margin-bottom:1.3rem;">Payment Details</h3>
+      <div id="cofl"></div>
+      <div class="fg"><label>Cardholder Name</label><input id="pname" placeholder="Name on card"></div>
+      <div class="fg"><label>Card Number</label>
+        <input id="pcard" placeholder="XXXX XXXX XXXX XXXX" maxlength="19"
+               oninput="this.value=this.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim().substring(0,19)"></div>
+      <div class="fr">
+        <div class="fg"><label>Expiry</label><input id="pexp" placeholder="MM/YY" maxlength="5"
+               oninput="let v=this.value.replace(/\D/g,'');this.value=v.length>2?v.slice(0,2)+'/'+v.slice(2,4):v"></div>
+        <div class="fg"><label>CVV</label><input id="pcvv" type="password" placeholder="•••" maxlength="4"></div>
+      </div>
+      <div class="flash fi" style="font-size:.8rem;">🔒 Secured with 256-bit SSL encryption</div>
+      <button class="btn bp bbl mt2" onclick="doCheckout()">Confirm & Pay</button>
+    </div>
+    <div class="osum">
+      <h3 style="margin-bottom:1.1rem;">Order Summary</h3>
+      <div id="coitem"></div><div class="dvd"></div>
+      <div class="pr"><span>Item Price</span><span id="copr">₹0</span></div>
+      <div class="pr"><span>Service Fee (5%)</span><span id="cofe">₹0</span></div>
+      <div class="pr tot"><span>Total Payable</span><span id="cotot">₹0</span></div>
+      <button class="btn bo bsm bbl mt2" onclick="history.back()">← Go Back</button>
+    </div>
+  </div>
+</div></div></div>
+
+<!-- ADMIN -->
+<div class="page" id="page-admin">
+  <div class="aw">
+    <aside class="sb">
+      <div class="sbr">Re<b>-Mart</b><br><small style="color:#555;font-size:.7rem;">Admin Panel</small></div>
+      <button class="on" onclick="admTab('overview')">📊 Overview</button>
+      <button onclick="admTab('users')">👥 Users</button>
+      <button onclick="admTab('listings')">📦 Listings</button>
+      <button onclick="admTab('transactions')">💳 Transactions</button>
+      <button onclick="admTab('messages')">💬 All Messages</button>
+      <button onclick="admTab('logs')">📋 Audit Logs</button>
+      <button onclick="go('home')">🌐 View Site</button>
+      <button onclick="logout()">🚪 Logout</button>
+    </aside>
+    <div class="ac">
+      <div id="ao"><h2 style="margin-bottom:1.4rem;">Overview</h2>
+        <div class="stats">
+          <div class="stat"><div class="v">24</div><div class="l">Total Users</div></div>
+          <div class="stat"><div class="v">12</div><div class="l">Active Listings</div></div>
+          <div class="stat"><div class="v">5</div><div class="l">Transactions</div></div>
+          <div class="stat"><div class="v">₹240K</div><div class="l">Revenue</div></div>
+        </div>
+        <div class="flash fi">Welcome to the Re-Mart Admin Panel.</div>
+      </div>
+      <div id="au" style="display:none;"><h2 style="margin-bottom:1.4rem;">User Management</h2>
+        <div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead><tbody id="aub"></tbody></table></div></div>
+      <div id="al" style="display:none;"><h2 style="margin-bottom:1.4rem;">Listings</h2>
+        <div class="tw"><table><thead><tr><th>ID</th><th>Title</th><th>Seller</th><th>Category</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="alb"></tbody></table></div></div>
+      <div id="at" style="display:none;"><h2 style="margin-bottom:1.4rem;">Transactions</h2>
+        <div class="tw"><table><thead><tr><th>TX#</th><th>Buyer</th><th>Product</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody id="atb"></tbody></table></div></div>
+      <div id="am" style="display:none;"><h2 style="margin-bottom:1.4rem;">All Messages</h2>
+        <div class="tw"><table><thead><tr><th>From</th><th>To (Seller)</th><th>Product</th><th>Messages</th><th>Status</th></tr></thead><tbody id="amb"></tbody></table></div></div>
+      <div id="alog" style="display:none;"><h2 style="margin-bottom:1.4rem;">Audit Logs</h2>
+        <div class="tw"><table><thead><tr><th>#</th><th>User</th><th>Action</th><th>Description</th><th>IP</th><th>Time</th></tr></thead><tbody id="algb"></tbody></table></div></div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div class="fg2">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.25rem;color:#fff;margin-bottom:.4rem;">Re-Mart</div>
+      <p style="font-size:.8rem;color:#555;">Pakistan's trusted second-hand marketplace.</p>
+    </div>
+    <div><h4>Quick Links</h4>
+      <button class="fl2" onclick="go('home')">Home</button>
+      <button class="fl2" onclick="go('browse')">Browse</button>
+      <button class="fl2" onclick="go('register')">Register</button>
+      <button class="fl2" onclick="go('create')">Sell an Item</button>
+    </div>
+    <div><h4>Categories</h4>
+      <button class="fl2" onclick="fcat('Electronics');go('browse')">Electronics</button>
+      <button class="fl2" onclick="fcat('Clothes');go('browse')">Clothes</button>
+      <button class="fl2" onclick="fcat('Books');go('browse')">Books</button>
+      <button class="fl2" onclick="fcat('Furniture');go('browse')">Furniture</button>
+    </div>
+    <div><h4>Support</h4>
+      <button class="fl2">Help Center</button>
+      <button class="fl2">Safety Tips</button>
+      <button class="fl2">Privacy Policy</button>
+      <button class="fl2">Terms of Use</button>
+    </div>
+  </div>
+  <div class="fb2">&copy; 2025 Re-Mart. All rights reserved.</div>
+</div></footer>
+
+<script>
+/* DATA */
+const PRODS=[
+  {id:1,title:'Samsung Galaxy S21 Ultra',cat:'Electronics',cond:'Like New',price:65000,city:'Karachi',seller:'Sara Ahmed',sid:3,desc:'Barely used. Battery health 95%. All accessories included.',img:'📱',status:'Active',date:'2025-12-01'},
+  {id:2,title:"Levi's Slim Fit Jeans (32x30)",cat:'Clothes',cond:'Used',price:1800,city:'Lahore',seller:'Sara Ahmed',sid:3,desc:'Worn 5-6 times. No fading or damage.',img:'👖',status:'Active',date:'2025-11-28'},
+  {id:3,title:'Atomic Habits by James Clear',cat:'Books',cond:'Like New',price:700,city:'Islamabad',seller:'Sara Ahmed',sid:3,desc:'No highlights or marks. Read once.',img:'📗',status:'Active',date:'2025-11-25'},
+  {id:4,title:'IKEA Kallax Shelf Unit 2x4',cat:'Furniture',cond:'Used',price:12000,city:'Karachi',seller:'Sara Ahmed',sid:3,desc:'3 years old. Small scratch on bottom shelf.',img:'🗄️',status:'Active',date:'2025-11-22'},
+  {id:5,title:'Nike Air Max 270 (Size 42)',cat:'Accessories',cond:'Like New',price:8500,city:'Lahore',seller:'Sara Ahmed',sid:3,desc:'Worn twice. Original box included.',img:'👟',status:'Active',date:'2025-11-20'},
+  {id:6,title:'PlayStation 4 Pro 1TB',cat:'Electronics',cond:'Used',price:42000,city:'Rawalpindi',seller:'Sara Ahmed',sid:3,desc:'Works perfectly. 2 controllers + 5 games.',img:'🎮',status:'Active',date:'2025-11-18'},
+  {id:7,title:'Algebra & Trigonometry Textbook',cat:'Books',cond:'Used',price:450,city:'Karachi',seller:'Sara Ahmed',sid:3,desc:'Some pencil marks. All pages intact.',img:'📘',status:'Active',date:'2025-11-15'},
+  {id:8,title:'Rowing Machine (Concept2)',cat:'Sports',cond:'Like New',price:55000,city:'Lahore',seller:'Sara Ahmed',sid:3,desc:'Used 2 months. Moving abroad.',img:'🚣',status:'Active',date:'2025-11-12'},
+  {id:9,title:"Women's Formal Kurta Set",cat:'Clothes',cond:'New',price:2200,city:'Islamabad',seller:'Sara Ahmed',sid:3,desc:"Bought for wedding, didn't fit. Tags on.",img:'👘',status:'Active',date:'2025-11-10'},
+  {id:10,title:'LEGO City Police Set 60047',cat:'Toys',cond:'Used',price:3500,city:'Karachi',seller:'Sara Ahmed',sid:3,desc:'Complete set with instructions.',img:'🧱',status:'Active',date:'2025-11-08'},
+  {id:11,title:'Canon EOS 1500D DSLR Camera',cat:'Electronics',cond:'Used',price:38000,city:'Lahore',seller:'Sara Ahmed',sid:3,desc:'18-55mm kit lens. Shutter count 4,200.',img:'📷',status:'Active',date:'2025-11-05'},
+  {id:12,title:'Leather Office Chair',cat:'Furniture',cond:'Refurbished',price:9500,city:'Karachi',seller:'Sara Ahmed',sid:3,desc:'Professionally refurbished. New cushion.',img:'🪑',status:'Active',date:'2025-11-03'},
+];
+const USERS=[
+  {id:1,name:'Ali Khan',  email:'buyer@remart.com', role:'buyer', status:'Active',   joined:'2025-10-01'},
+  {id:2,name:'Admin',     email:'admin@remart.com', role:'admin', status:'Active',   joined:'2025-09-01'},
+  {id:3,name:'Sara Ahmed',email:'seller@remart.com',role:'seller',status:'Active',   joined:'2025-09-15'},
+  {id:4,name:'Omar Sheikh',email:'omar@email.com',  role:'seller',status:'Active',   joined:'2025-08-10'},
+  {id:5,name:'Zara Khan', email:'zara@email.com',   role:'buyer', status:'Suspended',joined:'2025-08-20'},
+];
+const TXS=[
+  {id:1,buyer:'Ali Khan',bid:1,product:'Samsung Galaxy S21 Ultra',pid:1,total:68250,fee:3250,status:'Completed',date:'2025-11-30'},
+  {id:2,buyer:'Ali Khan',bid:1,product:"Levi's Slim Fit Jeans",pid:2,total:1890,fee:90,status:'Completed',date:'2025-11-25'},
+];
+const LOGS=[
+  {id:1,user:'Ali Khan',action:'USER_REGISTER',desc:'New registration',ip:'192.168.1.1',time:'2025-11-30 09:12'},
+  {id:2,user:'Admin',action:'USER_SUSPEND',desc:'Suspended: Zara Khan',ip:'192.168.1.2',time:'2025-11-29 14:30'},
+  {id:3,user:'Ali Khan',action:'TRANSACTION',desc:'Purchase TX#1',ip:'192.168.1.1',time:'2025-11-27 16:00'},
+];
+
+/*
+  MESSAGES — how this works:
+  - MSGS is a shared array (simulating a database)
+  - Each entry = one conversation thread between buyer and seller about one product
+  - msgs[] = all chat lines in order (buyer's inquiry + seller replies + buyer follow-ups)
+  - Buyer: goes to product page → sends inquiry → it's saved here
+  - Seller: Dashboard → Messages tab → sees thread → opens it → replies
+  - Buyer: Dashboard → Messages tab → sees seller's reply
+*/
+let MSGS=[
+  // --- Messages where Demo User (uid=1) is the BUYER (Sent tab) ---
+  {id:1,fromId:1,fromName:'Arjun Sharma',toId:3,toName:'Priya Nair',
+   pid:2,ptitle:"Levi's Slim Fit Jeans (32x30)",read:false,
+   msgs:[
+     {uid:1,uname:'Arjun Sharma',text:'Hi, is this still available? Can you do ₹1500?',date:'28 Nov, 09:10'},
+     {uid:3,uname:'Priya Nair',  text:'Yes available! Best I can do is ₹1600, they are in great condition.',date:'28 Nov, 10:30'},
+     {uid:1,uname:'Arjun Sharma',text:'Deal! Where can I pick them up?',date:'28 Nov, 11:00'},
+   ]},
+  {id:2,fromId:1,fromName:'Arjun Sharma',toId:5,toName:'Anjali Singh',
+   pid:5,ptitle:'Nike Air Max 270 (Size 42)',read:true,
+   msgs:[
+     {uid:1,uname:'Arjun Sharma',text:'Does it come with original box? Any defects?',date:'20 Nov, 14:20'},
+   ]},
+  // --- Messages where Demo User (uid=1) is the SELLER (Received tab) ---
+  {id:3,fromId:10,fromName:'Rahul Gupta',toId:1,toName:'Arjun Sharma',
+   pid:1,ptitle:'Samsung Galaxy S21 Ultra',read:false,
+   msgs:[
+     {uid:10,uname:'Rahul Gupta',text:'Hi, is this phone still available? Can you share battery health screenshots?',date:'01 Dec, 10:30'},
+   ]},
+  {id:4,fromId:11,fromName:'Priya Sharma',toId:1,toName:'Arjun Sharma',
+   pid:3,ptitle:'Atomic Habits by James Clear',read:false,
+   msgs:[
+     {uid:11,uname:'Priya Sharma',text:'Can you ship to Bangalore? What is the condition exactly?',date:'25 Nov, 09:15'},
+     {uid:1, uname:'Arjun Sharma',text:'Yes I can ship! It is in perfect condition, read only once, no marks at all.',date:'25 Nov, 10:00'},
+     {uid:11,uname:'Priya Sharma',text:'Great, please keep it for me. Sending payment today!',date:'25 Nov, 10:45'},
+   ]},
+  // --- Messages for Seller demo (uid=3) ---
+  {id:5,fromId:1,fromName:'Arjun Sharma',toId:3,toName:'Priya Nair',
+   pid:6,ptitle:'PlayStation 4 Pro 1TB',read:true,
+   msgs:[
+     {uid:1,uname:'Arjun Sharma',text:'Is the controller original Sony? Can I come see it?',date:'18 Nov, 14:00'},
+     {uid:3,uname:'Priya Nair',  text:'Yes both controllers are original Sony. Come Saturday after noon.',date:'18 Nov, 15:30'},
+   ]},
+];
+
+let S={in:false,role:null,uid:null,uname:'',listings:[],purchases:[...TXS],cart:[],prod:null,fcat:'',tid:null,dtab:'listings',msgtab:'received'};
+
+/* NAV */
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  window.scrollTo(0,0);
+  if(p==='home')      rhgrid();
+  if(p==='browse')    filt();
+  if(p==='dashboard') rdash();
+  if(p==='admin')     radm();
+  if(p==='cart')      rcart();
+}
+function goDT(t){go('dashboard');setTimeout(()=>sdtab(t),40);}
+
+/* PRODUCT CARDS */
+const CB={'New':'bn','Like New':'bl','Used':'bu','Refurbished':'br'};
+function pcard(p){
+  return `<div class="card" onclick="oprod(${p.id})">
+    <div class="ci"><span>${p.img}</span>
+      <span class="bdg ${CB[p.cond]||'bu'} cnd">${p.cond}</span></div>
+    <div class="cb">
+      <div class="ct" title="${p.title}">${p.title}</div>
+      <div class="cpr">₹${p.price.toLocaleString()}</div>
+      <div class="cm"><span>📍 ${p.city}</span><span>🏷 ${p.cat}</span></div>
+      <div class="cm" style="font-size:.73rem;">By ${p.seller}</div>
+      <div class="cac">
+        <button class="btn bp bsm" onclick="event.stopPropagation();oprod(${p.id})">View</button>
+        ${S.in?`<button class="btn bo bsm" onclick="event.stopPropagation();addCart(${p.id})">🛒</button>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+function rhgrid(){
+  let it=PRODS.filter(p=>p.status==='Active');
+  if(S.fcat) it=it.filter(p=>p.cat===S.fcat);
+  document.getElementById('hgrid').innerHTML=it.slice(0,8).map(pcard).join('');
+}
+
+/* BROWSE */
+function filt(){
+  let it=[...PRODS,...S.listings].filter(p=>p.status==='Active');
+  const kw=(document.getElementById('fkw')?.value||'').toLowerCase();
+  const ct=document.getElementById('fct')?.value||'';
+  const cn=document.getElementById('fcn')?.value||'';
+  const mn=parseFloat(document.getElementById('fmn')?.value)||0;
+  const mx=parseFloat(document.getElementById('fmx')?.value)||Infinity;
+  const cy=(document.getElementById('fcy')?.value||'').toLowerCase();
+  const st=document.getElementById('fst')?.value||'date';
+  if(kw) it=it.filter(p=>p.title.toLowerCase().includes(kw)||p.desc.toLowerCase().includes(kw));
+  if(ct) it=it.filter(p=>p.cat===ct);
+  if(cn) it=it.filter(p=>p.cond===cn);
+  if(mn) it=it.filter(p=>p.price>=mn);
+  if(mx!==Infinity) it=it.filter(p=>p.price<=mx);
+  if(cy) it=it.filter(p=>p.city.toLowerCase().includes(cy));
+  if(st==='pa') it.sort((a,b)=>a.price-b.price);
+  if(st==='pd') it.sort((a,b)=>b.price-a.price);
+  if(st==='date') it.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const g=document.getElementById('bgrid'),e=document.getElementById('bemp');
+  document.getElementById('rcount').textContent=it.length+' listing'+(it.length!==1?'s':'')+' found';
+  if(!it.length){g.innerHTML='';e.style.display='block';}else{e.style.display='none';g.innerHTML=it.map(pcard).join('');}
+}
+function clearF(){['fkw','fct','fcn','fmn','fmx','fcy'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});filt();}
+function fcat(c){
+  S.fcat=c;
+  document.querySelectorAll('.cp').forEach(el=>{
+    el.classList.toggle('on',c===''?el.textContent.trim()==='All Items':el.textContent.includes(c));
+  });
+  rhgrid();
+}
+function lsrch(v){if(v.length>1){const e=document.getElementById('fkw');if(e)e.value=v;filt();}}
+
+/* PRODUCT DETAIL */
+function oprod(id){
+  const p=[...PRODS,...S.listings].find(x=>x.id===id);
+  if(!p) return;
+  S.prod=p;
+  const isOwn=S.in&&(S.uid===p.sid||S.listings.some(l=>l.id===id));
+  const canAct=S.in&&!isOwn;
+  document.getElementById('pdc').innerHTML=`
+    <div class="di"><span>${p.img}</span></div>
+    <div>
+      <div class="dtag">${p.cat}</div>
+      <h1 style="font-size:1.55rem;">${p.title}</h1>
+      <div class="dpr">₹${p.price.toLocaleString()}</div>
+      <ul class="ml">
+        <li><strong>Condition</strong><span><span class="bdg ${CB[p.cond]||'bu'}">${p.cond}</span></span></li>
+        <li><strong>Location</strong><span>📍 ${p.city}</span></li>
+        <li><strong>Status</strong><span>${p.status}</span></li>
+        <li><strong>Posted</strong><span>${p.date}</span></li>
+      </ul>
+      <div class="desc">${p.desc}</div>
+      <div class="selb">
+        <div class="sav">${p.seller[0]}</div>
+        <div><div style="font-weight:600;font-size:.9rem;">${p.seller}</div>
+        <div style="font-size:.75rem;color:#aaa;">Member since 2024</div></div>
+      </div>
+      <div style="display:flex;gap:.7rem;margin-top:1.4rem;flex-wrap:wrap;">
+        ${canAct&&p.status==='Active'?`
+          <button class="btn bp" onclick="startCo(${p.id})">💳 Buy Now</button>
+          <button class="btn bo" onclick="addCart(${p.id})">🛒 Add to Cart</button>`:''}
+        ${!S.in?`<button class="btn bp" onclick="go('login')">Login to Buy or Message</button>`:''}
+        ${isOwn?`<span class="flash fi" style="margin:0;font-size:.83rem;">This is your listing</span>`:''}
+        ${p.status!=='Active'?`<span class="flash fe" style="margin:0;">Item is ${p.status.toLowerCase()}</span>`:''}
+      </div>
+    </div>`;
+  const sec=document.getElementById('inqsec');
+  if(canAct&&p.status==='Active'){sec.style.display='block';loadPrev(p.id);}
+  else sec.style.display='none';
+  go('product');
+}
+
+/* ═══════════════════════════════════════════
+   MESSAGING SYSTEM — Full Explanation:
+
+   1. Buyer clicks a product → "Send Inquiry" box appears
+   2. Buyer types message → sendInq() saves it to MSGS[]
+   3. Seller logs in → Dashboard → Messages tab → rinbox() shows all threads
+   4. Seller clicks a thread → openThread() loads conversation
+   5. Seller types reply → sendReply() adds reply to same thread
+   6. Buyer logs back in → Dashboard → Messages tab → sees reply
+═══════════════════════════════════════════ */
+
+function loadPrev(pid){
+  // Show buyer's previous messages about this product under the inquiry form
+  const mine=MSGS.filter(m=>m.fromId===S.uid&&m.pid===pid);
+  const sec=document.getElementById('prevmsgs');
+  const lst=document.getElementById('prevlist');
+  if(!mine.length){sec.style.display='none';return;}
+  sec.style.display='block';
+  lst.innerHTML=mine.flatMap(m=>m.msgs.map(msg=>`
+    <div class="bw ${msg.uid===S.uid?'me':'them'}">
+      <div class="bbl2 ${msg.uid===S.uid?'me':'them'}">${msg.text}</div>
+      <div class="bmeta">${msg.uname} · ${msg.date}</div>
+    </div>`)).join('');
+  lst.scrollTop=lst.scrollHeight;
+}
+
+function sendInq(){
+  if(!S.in){go('login');return;}
+  const txt=document.getElementById('inqtxt').value.trim();
+  if(!txt){flash('Please write your message first.','e','inqfl');return;}
+  const p=S.prod;
+  const now=fmtDate();
+  let thread=MSGS.find(m=>m.fromId===S.uid&&m.pid===p.id);
+  if(thread){
+    thread.msgs.push({uid:S.uid,uname:S.uname,text:txt,date:now});
+    thread.read=false;
+  } else {
+    MSGS.push({id:Date.now(),fromId:S.uid,fromName:S.uname,toId:p.sid,toName:p.seller,pid:p.id,ptitle:p.title,read:false,msgs:[{uid:S.uid,uname:S.uname,text:txt,date:now}]});
+  }
+  document.getElementById('inqtxt').value='';
+  flash('✅ Sent! The seller will reply from their <strong>Dashboard → Messages</strong> tab.','s','inqfl');
+  updBadge();
+  loadPrev(p.id);
+}
+
+function rinbox(){
+  // Show both Received (messages TO me) and Sent (messages FROM me)
+  const received = MSGS.filter(m=>m.toId===S.uid);
+  const sent     = MSGS.filter(m=>m.fromId===S.uid);
+
+  // Decide which tab to render based on S.dtab ('inbox' or 'sent')
+  const showReceived = S.msgtab !== 'sent';
+  const threads = showReceived ? received : sent;
+
+  // Update tab buttons
+  const tabRecv = document.getElementById('tab-recv');
+  const tabSent = document.getElementById('tab-sent');
+  if(tabRecv) tabRecv.className = showReceived ? 'btn bp bsm' : 'btn bo bsm';
+  if(tabSent) tabSent.className = !showReceived ? 'btn bp bsm' : 'btn bo bsm';
+
+  const box=document.getElementById('thrc');
+  const emp=document.getElementById('thremp');
+  document.getElementById('thremptxt').textContent = showReceived
+    ? 'When buyers contact you about your listings, conversations appear here.'
+    : 'When you send inquiries to sellers, your conversations appear here.';
+
+  if(!threads.length){box.innerHTML='';emp.style.display='block';return;}
+  emp.style.display='none';
+
+  box.innerHTML='<div class="tlist">'+threads.map(m=>{
+    const unread=!m.read&&m.toId===S.uid;
+    const last=m.msgs[m.msgs.length-1];
+    const other=showReceived?m.fromName:m.toName;
+    return `<div class="tcard ${unread?'unread':''}" onclick="openThread(${m.id})">
+      <div class="tt">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:.45rem;">
+            <div class="tn">${other}</div>
+            ${unread?'<div class="udot"></div>':''}
+          </div>
+          <div class="tpr">📦 ${m.ptitle}</div>
+          <div class="tpv">${last.text}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div class="ttm">${last.date}</div>
+          <span class="bdg bac" style="margin-top:.25rem;display:inline-block;">${m.msgs.length} msg${m.msgs.length!==1?'s':''}</span>
+          ${unread?'<span class="bdg bsl" style="margin-left:.2rem;">NEW</span>':''}
+        </div>
+      </div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+function openThread(id){
+  const m=MSGS.find(x=>x.id===id);
+  if(!m) return;
+  S.tid=id;
+  m.read=true;
+  updBadge();
+  document.getElementById('thrlist').style.display='none';
+  document.getElementById('cvview').style.display='block';
+  const other=m.toId===S.uid?m.fromName:m.toName;
+  document.getElementById('cvav').textContent=other[0];
+  document.getElementById('cvnm').textContent=other;
+  document.getElementById('cvpr').textContent='📦 Re: '+m.ptitle;
+  renderConvo(m);
+}
+
+function renderConvo(m){
+  const box=document.getElementById('cvmsg');
+  let html=`<div class="pbar"><span class="pi">📦</span>
+    <div><strong style="color:var(--p);">${m.ptitle}</strong>
+    <div style="color:#aaa;font-size:.76rem;">Conversation thread</div></div></div>`;
+  m.msgs.forEach(msg=>{
+    const me=msg.uid===S.uid;
+    html+=`<div class="bw ${me?'me':'them'}">
+      <div class="bbl2 ${me?'me':'them'}">${msg.text}</div>
+      <div class="bmeta">${msg.uname} · ${msg.date}</div>
+    </div>`;
+  });
+  box.innerHTML=html;
+  box.scrollTop=box.scrollHeight;
+}
+
+function sendReply(){
+  const txt=document.getElementById('cvrt').value.trim();
+  if(!txt) return;
+  const m=MSGS.find(x=>x.id===S.tid);
+  if(!m) return;
+  m.msgs.push({uid:S.uid,uname:S.uname,text:txt,date:fmtDate()});
+  if(S.uid===m.toId) m.read=true; else m.read=false;
+  document.getElementById('cvrt').value='';
+  renderConvo(m);
+  toast('Reply sent ✅','s');
+}
+
+function backToList(){
+  document.getElementById('thrlist').style.display='block';
+  document.getElementById('cvview').style.display='none';
+  S.tid=null;rinbox();
+}
+
+function updBadge(){
+  const unread=MSGS.filter(m=>m.toId===S.uid&&!m.read).length;
+  const dmb=document.getElementById('dmb');
+  if(dmb){dmb.textContent=unread+' new';dmb.style.display=unread>0?'inline':'none';}
+  const total=MSGS.filter(m=>m.toId===S.uid||m.fromId===S.uid).length;
+  const dme=document.getElementById('dme');if(dme) dme.textContent=total;
+}
+
+/* CART */
+function addCart(id){
+  if(!S.in){go('login');return;}
+  const p=[...PRODS,...S.listings].find(x=>x.id===id);
+  if(!p) return;
+  if(S.uid===p.sid||S.listings.some(l=>l.id===id)){toast("Can't add your own listing",'e');return;}
+  if(S.cart.find(c=>c.id===id)){toast('Already in cart','i');return;}
+  S.cart.push({...p});updCart();
+  toast('"'+p.title+'" added to cart 🛒','s');
+}
+function remCart(id){S.cart=S.cart.filter(c=>c.id!==id);updCart();rcart();}
+function updCart(){
+  const b=document.getElementById('cbd');if(!b)return;
+  if(S.cart.length){b.textContent=S.cart.length;b.style.display='inline';}else b.style.display='none';
+}
+function rcart(){
+  const emp=document.getElementById('cartemp'),cnt=document.getElementById('cartcnt');
+  if(!S.cart.length){emp.style.display='block';cnt.style.display='none';return;}
+  emp.style.display='none';cnt.style.display='block';
+  const sub=S.cart.reduce((s,p)=>s+p.price,0),fee=Math.round(sub*.05),tot=sub+fee;
+  document.getElementById('citems').innerHTML=S.cart.map(p=>`
+    <div class="citem">
+      <div class="cico">${p.img}</div>
+      <div class="cinf">
+        <div class="ctit">${p.title}</div>
+        <div class="csub">${p.cond} · 📍 ${p.city} · ${p.cat}</div>
+        <div class="csub">Seller: ${p.seller}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.45rem;">
+        <div style="font-size:1rem;font-weight:700;color:var(--p);font-family:'Playfair Display',serif;">₹${p.price.toLocaleString()}</div>
+        <button class="btn bd2 bsm" onclick="remCart(${p.id})">Remove</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('cci').textContent=S.cart.length;
+  document.getElementById('csub').textContent='₹'+sub.toLocaleString();
+  document.getElementById('cfee').textContent='₹'+fee.toLocaleString();
+  document.getElementById('ctot').textContent='₹'+tot.toLocaleString();
+}
+function coFromCart(){
+  if(!S.cart.length)return;
+  S.prod=S.cart[0];setCO(S.prod);go('checkout');
+}
+function startCo(id){
+  const p=[...PRODS,...S.listings].find(x=>x.id===id);
+  if(!p)return;S.prod=p;setCO(p);go('checkout');
+}
+function setCO(p){
+  const fee=Math.round(p.price*.05),tot=p.price+fee;
+  document.getElementById('coitem').innerHTML=`<div class="oi">
+    <div class="oth">${p.img}</div>
+    <div><div style="font-weight:600;font-size:.9rem;">${p.title}</div>
+    <div style="color:#aaa;font-size:.8rem;">${p.cond} · ${p.city}</div></div></div>`;
+  document.getElementById('copr').textContent='₹'+p.price.toLocaleString();
+  document.getElementById('cofe').textContent='₹'+fee.toLocaleString();
+  document.getElementById('cotot').textContent='₹'+tot.toLocaleString();
+}
+
+/* CHECKOUT */
+function doCheckout(){
+  const name=document.getElementById('pname').value.trim();
+  const card=document.getElementById('pcard').value.replace(/\s/g,'');
+  const exp=document.getElementById('pexp').value.trim();
+  const cvv=document.getElementById('pcvv').value.trim();
+  if(!name) return flash('Enter cardholder name.','e','cofl');
+  if(card.length!==16||!/^\d+$/.test(card)) return flash('Enter valid 16-digit card number.','e','cofl');
+  if(!/^\d{2}\/\d{2}$/.test(exp)) return flash('Enter expiry as MM/YY.','e','cofl');
+  if(!/^\d{3,4}$/.test(cvv)) return flash('Enter valid CVV.','e','cofl');
+  const p=S.prod;
+  if(p){
+    const fee=Math.round(p.price*.05);
+    S.purchases.unshift({id:Date.now()%10000,buyer:S.uname,bid:S.uid,product:p.title,pid:p.id,total:p.price+fee,fee,status:'Completed',date:new Date().toISOString().split('T')[0]});
+    const lst=S.listings.find(l=>l.id===p.id);if(lst)lst.status='Sold';
+    S.cart=S.cart.filter(c=>c.id!==p.id);updCart();
+  }
+  flash('✅ Payment successful! Thank you.','s','cofl');
+  setTimeout(()=>goDT('purchases'),1400);
+}
+
+/* AUTH */
+function doReg(){
+  const fn=document.getElementById('rfn').value.trim();
+  const ln=document.getElementById('rln').value.trim();
+  const em=document.getElementById('rem').value.trim();
+  const mob=document.getElementById('rmob').value.trim();
+  const pw=document.getElementById('rpw').value;
+  const cpw=document.getElementById('rcpw').value;
+  if(!fn||!ln||!em||!mob||!pw) return flash('All fields are required.','e','rfl');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return flash('Enter a valid email.','e','rfl');
+  if(pw.length<8) return flash('Password must be at least 8 characters.','e','rfl');
+  if(!/[A-Z]/.test(pw)) return flash('Password needs at least 1 uppercase letter.','e','rfl');
+  if(!/[0-9]/.test(pw)) return flash('Password needs at least 1 number.','e','rfl');
+  if(pw!==cpw) return flash('Passwords do not match.','e','rfl');
+  S.in=true;S.role='buyer';S.uid=Date.now();S.uname=fn+' '+ln;
+  updNav();updBadge();flash('Account created! ✅','s','rfl');setTimeout(()=>go('home'),900);
+}
+function doLogin(){
+  const em=document.getElementById('lem').value.trim();
+  const pw=document.getElementById('lpw').value;
+  if(!em||!pw) return flash('Enter email and password.','e','lfl');
+  if(em.includes('admin')){ql('admin');return;}
+  if(em.includes('seller')){ql('seller');return;}
+  S.in=true;S.role='buyer';S.uid=1;S.uname='Ali Khan';
+  updNav();updBadge();setTimeout(()=>go('home'),500);
+}
+function ql(role){
+  S.in=true;S.role=role;
+  if(role==='admin'){S.uid=2;S.uname='Admin';}
+  else if(role==='seller'){S.uid=3;S.uname='Sara Ahmed';}
+  else{S.uid=1;S.uname='Ali Khan';}
+  updNav();updBadge();
+  if(role==='admin') go('admin');
+  else if(role==='seller'){goDT('messages');toast('Logged in as Sara Ahmed (Seller). You have unread messages in the Messages tab! ↑','s');}
+  else{go('home');toast('Logged in as Ali Khan (Buyer)','s');}
+}
+function logout(){
+  S.in=false;S.role=null;S.uid=null;S.uname='';
+  S.listings=[];S.purchases=[...TXS];S.cart=[];
+  updNav();updCart();go('home');toast('Logged out','i');
+}
+function updNav(){
+  document.getElementById('ng').style.display=S.in?'none':'flex';
+  document.getElementById('nu').style.display=(S.in&&S.role!=='admin')?'flex':'none';
+  document.getElementById('na').style.display=(S.in&&S.role==='admin')?'flex':'none';
+}
+
+/* CREATE */
+function prevImg(inp){const pv=document.getElementById('imp');if(inp.files&&inp.files[0]){const r=new FileReader();r.onload=e=>{pv.src=e.target.result;pv.style.display='block';};r.readAsDataURL(inp.files[0]);}}
+function doCreate(){
+  const ti=document.getElementById('cti').value.trim();
+  const de=document.getElementById('cde').value.trim();
+  const ca=document.getElementById('cca').value;
+  const co=document.getElementById('cco').value;
+  const pr=parseFloat(document.getElementById('cpr2').value);
+  const cy=document.getElementById('ccy').value.trim();
+  if(!ti||!de||!ca||!co||!cy) return flash('Please fill all required fields.','e','cfl');
+  if(!pr||pr<=0) return flash('Price must be greater than zero.','e','cfl');
+  if(ti.length<5) return flash('Title must be at least 5 characters.','e','cfl');
+  S.listings.push({id:1000+S.listings.length+1,title:ti,desc:de,cat:ca,cond:co,price:pr,city:cy,seller:S.uname,sid:S.uid,img:'📦',status:'Active',date:new Date().toISOString().split('T')[0]});
+  flash('Listing published! ✅','s','cfl');setTimeout(()=>goDT('listings'),900);
+}
+
+/* DASHBOARD */
+function rdash(){
+  document.getElementById('dname').textContent=S.uname||'User';
+  document.getElementById('dli').textContent=S.listings.length;
+  document.getElementById('dpu').textContent=S.purchases.length;
+  document.getElementById('dso').textContent=S.listings.filter(l=>l.status==='Sold').length;
+  updBadge();
+  const lb=document.getElementById('dlb');
+  lb.innerHTML=S.listings.length===0
+    ?`<tr><td colspan="6" style="text-align:center;padding:1.4rem;color:#aaa;">No listings. <button class="btn bp bsm" onclick="go('create')">+ Create one</button></td></tr>`
+    :S.listings.map(p=>`<tr>
+        <td style="font-weight:600;">${p.title}</td><td>${p.cat}</td>
+        <td>₹${p.price.toLocaleString()}</td>
+        <td><span class="bdg ${CB[p.cond]||'bu'}">${p.cond}</span></td>
+        <td><span class="bdg ${p.status==='Active'?'bac':'bsl'}">${p.status}</span></td>
+        <td><button class="btn bd2 bsm" onclick="remL(${p.id})">Remove</button></td>
+      </tr>`).join('');
+  const pb=document.getElementById('dpb');
+  pb.innerHTML=S.purchases.length===0
+    ?`<tr><td colspan="6" style="text-align:center;padding:1.4rem;color:#aaa;">No purchases yet.</td></tr>`
+    :S.purchases.map(t=>`<tr>
+        <td style="font-weight:600;">${t.product}</td>
+        <td>₹${(t.total-t.fee).toLocaleString()}</td>
+        <td>₹${t.fee.toLocaleString()}</td>
+        <td>₹${t.total.toLocaleString()}</td>
+        <td><span class="bdg bac">${t.status}</span></td>
+        <td>${t.date}</td>
+      </tr>`).join('');
+  sdtab(S.dtab||'listings');
+}
+function sdtab(t){
+  const map={listings:'dtl',purchases:'dtp',messages:'dtm',profile:'dtpf'};
+  Object.entries(map).forEach(([k,v])=>{const el=document.getElementById(v);if(el)el.style.display=k===t?'block':'none';});
+  document.querySelectorAll('.dt').forEach((el,i)=>{el.classList.toggle('on',['listings','purchases','messages','profile'][i]===t);});
+  S.dtab=t;
+  if(t==='messages'){
+    document.getElementById('thrlist').style.display='block';
+    document.getElementById('cvview').style.display='none';
+    rinbox();
+  }
+}
+function remL(id){if(!confirm('Remove?'))return;const i=S.listings.findIndex(l=>l.id===id);if(i>-1)S.listings.splice(i,1);rdash();toast('Listing removed','i');}
+
+/* ADMIN */
+function admTab(t){
+  const map={overview:'ao',users:'au',listings:'al',transactions:'at',messages:'am',logs:'alog'};
+  Object.entries(map).forEach(([k,v])=>{const el=document.getElementById(v);if(el)el.style.display=k===t?'block':'none';});
+  document.querySelectorAll('.sb button').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.sb button').forEach(b=>{if(b.textContent.toLowerCase().includes(t))b.classList.add('on');});
+  if(t==='users')radmU();if(t==='listings')radmL();if(t==='transactions')radmT();if(t==='messages')radmM();if(t==='logs')radmLog();
+}
+function radm(){admTab('overview');}
+function radmU(){document.getElementById('aub').innerHTML=USERS.map(u=>`<tr>
+  <td>#${u.id}</td><td style="font-weight:600;">${u.name}</td><td>${u.email}</td>
+  <td><span class="tag">${u.role}</span></td>
+  <td><span class="bdg ${u.status==='Active'?'bac':'bsl'}">${u.status}</span></td>
+  <td>${u.joined}</td>
+  <td>${u.role!=='admin'?`<button class="btn bsm ${u.status==='Active'?'bd2':'bo'}" onclick="togU(${u.id},'${u.status}')">${u.status==='Active'?'Suspend':'Activate'}</button>`:'—'}</td>
+</tr>`).join('');}
+function togU(id,cur){const u=USERS.find(x=>x.id===id);if(u){u.status=cur==='Active'?'Suspended':'Active';radmU();toast('Updated','s');}}
+function radmL(){document.getElementById('alb').innerHTML=[...PRODS,...S.listings].slice(0,12).map(p=>`<tr>
+  <td>#${p.id}</td><td style="font-weight:600;">${p.title.substring(0,34)}${p.title.length>34?'…':''}</td>
+  <td>${p.seller}</td><td>${p.cat}</td><td>₹${p.price.toLocaleString()}</td>
+  <td><span class="bdg ${p.status==='Active'?'bac':'bsl'}">${p.status}</span></td>
+  <td>${p.status==='Active'?`<button class="btn bd2 bsm" onclick="admRL(${p.id})">Remove</button>`:'—'}</td>
+</tr>`).join('');}
+function admRL(id){if(!confirm('Remove?'))return;const p=PRODS.find(x=>x.id===id);if(p){p.status='Removed';radmL();toast('Removed','i');}}
+function radmT(){document.getElementById('atb').innerHTML=[...TXS,...S.purchases].slice(0,10).map((t,i)=>`<tr>
+  <td>#${t.id||i+100}</td><td>${t.buyer}</td><td>${t.product.substring(0,28)}</td>
+  <td>₹${t.total.toLocaleString()}</td><td><span class="bdg bac">${t.status}</span></td><td>${t.date}</td>
+</tr>`).join('');}
+function radmM(){document.getElementById('amb').innerHTML=MSGS.map(m=>`<tr>
+  <td style="font-weight:600;">${m.fromName}</td><td>${m.toName}</td><td>${m.ptitle}</td>
+  <td>${m.msgs.length} message(s)</td>
+  <td><span class="bdg ${m.read?'bac':'bsl'}">${m.read?'Read':'Unread'}</span></td>
+</tr>`).join('');}
+function radmLog(){document.getElementById('algb').innerHTML=LOGS.map(l=>`<tr>
+  <td>#${l.id}</td><td>${l.user}</td><td><span class="tag">${l.action}</span></td>
+  <td>${l.desc}</td><td>${l.ip}</td><td>${l.time}</td>
+</tr>`).join('');}
+
+/* UTILS */
+function flash(msg,type,id){
+  const el=document.getElementById(id);if(!el)return;
+  const cls={s:'fs',e:'fe',i:'fi'}[type]||'fi';
+  el.innerHTML=`<div class="flash ${cls}">${msg}</div>`;
+  setTimeout(()=>{el.innerHTML='';},4500);
+}
+function toast(msg,type='i'){
+  const col={s:'#27ae60',e:'#e74c3c',i:'#2471a3'}[type]||'#2471a3';
+  const t=document.createElement('div');
+  t.innerHTML=msg;
+  t.style.cssText=`position:fixed;bottom:1.4rem;right:1.4rem;background:${col};color:#fff;padding:.75rem 1.2rem;border-radius:9px;font-size:.88rem;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:9999;max-width:310px;`;
+  document.body.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .35s';setTimeout(()=>t.remove(),380);},3500);
+}
+function fmtDate(){return new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).replace(',','');}
+
+rhgrid();filt();
+</script>
+</body>
+</html>
